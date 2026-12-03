@@ -50,7 +50,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         terminal_palette = load_terminal_palette(args.terminal_palette)
         # The UI and editor scheme share the XML-compatible palette name.
         jetbrains_scheme = (
-            render_scheme(palette)
+            render_scheme(palette, terminal_palette)
             if args.command != "validate" and args.host in ("jetbrains", "jetbrains-ui")
             else None
         )
