@@ -30,9 +30,11 @@ control and namespaces have no separate override mapped here. The Rider C# key
 primitive color; a bounded [native Rider review](../../previews/jetbrains/csharp-builtins/README.md)
 records its observed behavior. Other
 languages' primitive mappings are unchanged;
-unmapped styles and states inherit Darcula. Font settings, IDE UI and terminal
-colors are outside this scheme. Broader IDE validation, language mapping fixes
-and terminal support remain follow-ups.
+unmapped styles and states inherit Darcula. The scheme sets the default text,
+background, and all 16 ANSI colors for the Reworked and Classic terminals.
+Classic shares its color settings with the IDE console. Applications that
+emit explicit RGB colors can still use their own colors. Fonts and the IDE
+shell are configured separately.
 
 The scheme follows the [official format example](https://blog.jetbrains.com/platform/2017/12/export-intellij-editor-themes-as-plugins/),
 [scheme version](https://github.com/JetBrains/intellij-community/blob/master/platform/editor-ui-ex/src/com/intellij/openapi/editor/colors/impl/AbstractColorsScheme.java),
