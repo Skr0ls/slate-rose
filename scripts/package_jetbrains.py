@@ -40,8 +40,8 @@ def build_archive(root: Path, output: Path) -> bytes:
     if any(_same_file(output, path) for path in inputs):
         raise ValueError("output conflicts with an input")
     palette = load_palette(palette_path)
-    load_terminal_palette(terminal_path)
-    scheme = render_scheme(palette).encode("utf-8")
+    terminal_palette = load_terminal_palette(terminal_path)
+    scheme = render_scheme(palette, terminal_palette).encode("utf-8")
     theme = render_ui(palette).encode("utf-8")
     if scheme_path.read_bytes() != scheme or theme_path.read_bytes() != theme:
         raise ValueError("generated JetBrains resources are stale")
@@ -65,7 +65,7 @@ def build_archive(root: Path, output: Path) -> bytes:
             ]
             or xml.findtext("id") != "com.github.skr0ls.slaterose"
             or xml.findtext("name") != "Slate Rose"
-            or xml.findtext("version") != "0.1.1"
+            or xml.findtext("version") != "0.1.2"
             or xml.findtext("vendor") != "Skr0ls"
             or not (xml.findtext("description") or "").strip()
             or not (xml.findtext("change-notes") or "").strip()

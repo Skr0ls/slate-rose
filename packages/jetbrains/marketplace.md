@@ -4,7 +4,7 @@
 | --- | --- |
 | Name | Slate Rose |
 | Plugin ID | `com.github.skr0ls.slaterose` |
-| Version | `0.1.1` |
+| Version | `0.1.2` |
 | Vendor | `Skr0ls` |
 | Channel | Stable |
 | Pricing | Free |
@@ -17,48 +17,50 @@
 
 Slate Rose is a dark theme for JetBrains IDEs. It pairs graphite editor
 surfaces with sand types, blue functions, rose fields, lilac declarations,
-and green strings. The Islands Dark theme also styles the window frame,
-tool windows, tabs, and status bar.
+and green strings. The theme styles the Islands Dark window frame, tool
+windows, tabs, and status bar. The integrated terminal uses matching
+foreground, background, and ANSI colors.
 
 Select **Slate Rose** under **Settings → Appearance & Behavior → Appearance**
 after installing. Exact syntax colors depend on the IDE and language plugin.
-The integrated terminal uses the IDE's default colors.
 
 ## Change notes
 
-First JetBrains Marketplace release. Includes the Slate Rose editor scheme,
-Islands Dark UI colors, and the Slate Rose Marketplace icon.
+Apply Slate Rose foreground, background, and ANSI colors to the Reworked
+and Classic terminals.
 
-## Screenshot
+## Screenshots
 
-Use the [Rider screenshot](../../previews/jetbrains/csharp-builtins/after.png)
-to show the bundled UI theme and C# highlighting. The original capture is
-JPEG data. Upload it with a `.jpg` extension.
+Start with the [editor and terminal screenshot](../../previews/jetbrains/marketplace/terminal.png),
+then add the [Kotlin editor screenshot](../../previews/jetbrains/marketplace/editor.png).
+Both are 1280 × 800 PNG captures from IntelliJ IDEA 2026.3 with Slate Rose
+0.1.2 active.
+
+The local IntelliJ IDEA 2026.3 check covered the default text color,
+background, and all 16 ANSI swatches in both terminal engines.
+Plugin Verifier 1.411 reported compatibility with IntelliJ IDEA
+`IU-263.7307.200` and Rider `RD-263.7307.325`.
 
 ## Maintainer handoff
 
 Build or check `dist/slate-rose-jetbrains.jar` using the
 [package guide](README.md).
 
-1. Open the [Marketplace upload form](https://plugins.jetbrains.com/plugin/add)
-   and accept the Developer Agreement. Create the
-   [Vendor profile](https://plugins.jetbrains.com/docs/marketplace/organizations.html)
-   with public name `Skr0ls`, a working contact email and website, and the
-   applicable trader status. Choose the Vendor ID carefully because it is permanent.
-2. Select the `Skr0ls` Vendor, leave the channel field empty for Stable, and
-   add the listing details and screenshot.
-3. Submit the verified JAR for review. After approval, install Slate Rose
-   from Marketplace and confirm that the theme appears in Appearance settings.
+1. Open the [Slate Rose listing](https://plugins.jetbrains.com/plugin/36300-slate-rose)
+   as the `Skr0ls` Vendor and select
+   **Upload Update**. Upload the verified JAR to the default Stable channel.
+2. Update the listing description and screenshots.
+3. After approval, update Slate Rose from Marketplace and check the terminal
+   with Slate Rose selected in Appearance settings.
 
 ## Future updates
 
-JetBrains documents authenticated updates through the
-[plugin upload API](https://plugins.jetbrains.com/docs/marketplace/plugin-upload.html).
-After the first listing is accepted, a maintainer can create the publishing
-token under **My Tokens**.
+The [plugin upload API](https://plugins.jetbrains.com/docs/marketplace/plugin-upload.html)
+uses a permanent Marketplace token from **My Tokens**. OIDC trusted publishing
+is tracked in [MP-8671](https://youtrack.jetbrains.com/issue/MP-8671).
 
 | API field | Value |
 | --- | --- |
-| `xmlId` | `com.github.skr0ls.slaterose` |
+| `pluginXmlId` | `com.github.skr0ls.slaterose` |
 | `file` | Verified `slate-rose-jetbrains.jar` |
 | `channel` | Omit or leave empty for Stable |

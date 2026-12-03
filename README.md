@@ -16,7 +16,7 @@ GitHub requires sign-in for workflow downloads.
 | Editor | File | Instructions |
 | --- | --- | --- |
 | VS Code | `slate-rose.vsix` | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=skr0ls.slate-rose) · [Install from VSIX](packages/vscode/README.md#installation) |
-| JetBrains IDEs | `slate-rose-jetbrains.jar` | [Install from disk or import the editor scheme](packages/jetbrains/README.md) |
+| JetBrains IDEs | `slate-rose-jetbrains.jar` | [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36300-slate-rose) · [Install from disk or import the editor scheme](packages/jetbrains/README.md) |
 | Zed | `slate-rose-zed.zip` | [Extract and install the development extension](packages/zed/README.md) |
 
 ## Development

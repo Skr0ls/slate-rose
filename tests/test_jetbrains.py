@@ -8,7 +8,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from generators.jetbrains import render_scheme
-from generators.palette import load_palette
+from generators.palette import load_palette, load_terminal_palette
 
 ROOT = Path(__file__).resolve().parents[1]
 PALETTE = ROOT / "palette/colors.json"
@@ -19,8 +19,9 @@ OUTPUT = ROOT / "packages/jetbrains/colors/Slate Rose.icls"
 class JetBrainsTests(unittest.TestCase):
     def test_scheme_roles_and_determinism(self) -> None:
         palette = load_palette(PALETTE)
-        xml = render_scheme(palette)
-        self.assertEqual(xml, render_scheme(palette))
+        terminal = load_terminal_palette(TERMINAL)
+        xml = render_scheme(palette, terminal)
+        self.assertEqual(xml, render_scheme(palette, terminal))
         self.assertTrue(xml.endswith("\n"))
         root = ET.fromstring(xml)
         self.assertEqual(
@@ -39,6 +40,9 @@ class JetBrainsTests(unittest.TestCase):
                 "GUTTER_BACKGROUND": "191D25",
                 "EDITOR_GUTTER_BACKGROUND": "191D25",
                 "SELECTION_BACKGROUND": "364455",
+                "CONSOLE_BACKGROUND_KEY": "191D25",
+                "BLOCK_TERMINAL_DEFAULT_BACKGROUND": "191D25",
+                "BLOCK_TERMINAL_DEFAULT_FOREGROUND": "D1D4DC",
             },
         )
         attrs = {
@@ -47,6 +51,20 @@ class JetBrainsTests(unittest.TestCase):
             }
             for x in root.findall("./attributes/option")
         }
+        for token, reworked, classic in zip(
+            "black red green yellow blue magenta cyan white".split()
+            + "bright_black bright_red bright_green bright_yellow bright_blue bright_magenta bright_cyan bright_white".split(),
+            "BLACK RED GREEN YELLOW BLUE MAGENTA CYAN WHITE".split()
+            + "BLACK_BRIGHT RED_BRIGHT GREEN_BRIGHT YELLOW_BRIGHT BLUE_BRIGHT MAGENTA_BRIGHT CYAN_BRIGHT WHITE_BRIGHT".split(),
+            "BLACK RED GREEN YELLOW BLUE MAGENTA CYAN GRAY".split()
+            + "DARKGRAY RED_BRIGHT GREEN_BRIGHT YELLOW_BRIGHT BLUE_BRIGHT MAGENTA_BRIGHT CYAN_BRIGHT WHITE".split(),
+            strict=True,
+        ):
+            color = terminal.colors[token][1:]
+            for key in (f"BLOCK_TERMINAL_{reworked}", f"CONSOLE_{classic}_OUTPUT"):
+                self.assertEqual(
+                    attrs.pop(key), {"FOREGROUND": color, "BACKGROUND": color}
+                )
         roles = {
             "CLASS_NAME": "type",
             "CLASS_REFERENCE": "type",
@@ -75,6 +93,7 @@ class JetBrainsTests(unittest.TestCase):
             for key, token in roles.items()
         }
         expected["TEXT"] = {"FOREGROUND": "D1D4DC", "BACKGROUND": "191D25"}
+        expected["CONSOLE_NORMAL_OUTPUT"] = {"FOREGROUND": "D1D4DC"}
         expected["ReSharper.CSHARP_BUILTIN_TYPE_KEYWORD"] = {"FOREGROUND": "D8B981"}
         self.assertEqual(attrs, expected)
         self.assertEqual(set(root.attrib), {"name", "version", "parent_scheme"})
@@ -91,7 +110,7 @@ class JetBrainsTests(unittest.TestCase):
             data = json.loads(PALETTE.read_text())
             data["name"] = 'Rose & <"test">'
             path.write_text(json.dumps(data))
-            xml = render_scheme(load_palette(path))
+            xml = render_scheme(load_palette(path), load_terminal_palette(TERMINAL))
             self.assertEqual(ET.fromstring(xml).get("name"), data["name"])
             self.assertIn("&amp;", xml)
 

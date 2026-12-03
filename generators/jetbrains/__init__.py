@@ -34,10 +34,19 @@ COLORS = {
     "GUTTER_BACKGROUND": "bg",
     "EDITOR_GUTTER_BACKGROUND": "bg",
     "SELECTION_BACKGROUND": "selection",
+    "CONSOLE_BACKGROUND_KEY": "bg",
+    "BLOCK_TERMINAL_DEFAULT_BACKGROUND": "bg",
+    "BLOCK_TERMINAL_DEFAULT_FOREGROUND": "fg",
+}
+
+CLASSIC_ANSI_NAMES = {
+    "white": "GRAY",
+    "bright_black": "DARKGRAY",
+    "bright_white": "WHITE",
 }
 
 
-def render_scheme(palette: Palette) -> str:
+def render_scheme(palette: Palette, terminal: Palette) -> str:
     """Render deterministic XML without touching the filesystem."""
     scheme = ET.Element(
         "scheme", name=palette.name, version="142", parent_scheme="Darcula"
@@ -70,6 +79,23 @@ def render_scheme(palette: Palette) -> str:
         name="FOREGROUND",
         value=palette.colors["primitive"][1:].upper(),
     )
+    value = ET.SubElement(
+        ET.SubElement(attributes, "option", name="CONSOLE_NORMAL_OUTPUT"), "value"
+    )
+    ET.SubElement(
+        value, "option", name="FOREGROUND", value=palette.colors["fg"][1:].upper()
+    )
+    for token, color in sorted(terminal.colors.items()):
+        color_name = token.removeprefix("bright_").upper()
+        if token.startswith("bright_"):
+            color_name += "_BRIGHT"
+        classic_name = CLASSIC_ANSI_NAMES.get(token, color_name)
+        for key in (f"BLOCK_TERMINAL_{color_name}", f"CONSOLE_{classic_name}_OUTPUT"):
+            value = ET.SubElement(
+                ET.SubElement(attributes, "option", name=key), "value"
+            )
+            for component in ("FOREGROUND", "BACKGROUND"):
+                ET.SubElement(value, "option", name=component, value=color[1:].upper())
     ET.indent(scheme, space="  ")
     xml = ET.tostring(scheme, encoding="unicode", short_empty_elements=True) + "\n"
     try:
