@@ -31,10 +31,17 @@ and Classic terminals.
 
 ## Screenshots
 
-Start with the [editor and terminal screenshot](../../previews/jetbrains/marketplace/terminal.png),
-then add the [Kotlin editor screenshot](../../previews/jetbrains/marketplace/editor.png).
-Both are 1280 × 800 PNG captures from IntelliJ IDEA 2026.3 with Slate Rose
-0.1.2 active.
+Use these three 1280 × 800 PNGs for the Slate Rose 0.1.2 gallery, in order:
+
+1. [IntelliJ IDEA with Kotlin](../../previews/jetbrains/marketplace/intellij-kotlin.png):
+   editor, project tree, and tabs.
+2. [Rider with C#](../../previews/jetbrains/marketplace/rider-csharp.png):
+   solution tree, tabs, and a type tooltip in the editor.
+3. [IntelliJ IDEA terminal palette](../../previews/jetbrains/marketplace/terminal.png):
+   editor and terminal together, including all 16 ANSI swatches.
+
+The earlier [Kotlin editor close-up](../../previews/jetbrains/marketplace/editor.png)
+remains a supplementary reference.
 
 The local IntelliJ IDEA 2026.3 check covered the default text color,
 background, and all 16 ANSI swatches in both terminal engines.
@@ -43,7 +50,10 @@ Plugin Verifier 1.411 reported compatibility with IntelliJ IDEA
 
 ## Maintainer handoff
 
-Build or check `dist/slate-rose-jetbrains.jar` using the
+For a gallery-only refresh, update the screenshots on the existing Marketplace
+listing. A new plugin upload is not part of this refresh.
+
+For a plugin update, build or check `dist/slate-rose-jetbrains.jar` using the
 [package guide](README.md).
 
 1. Open the [Slate Rose listing](https://plugins.jetbrains.com/plugin/36300-slate-rose)
