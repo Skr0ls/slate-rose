@@ -2,6 +2,8 @@
 
 Slate Rose is a dark theme for VS Code, JetBrains IDEs, and Zed.
 
+[Preview Slate Rose on the website](https://skr0ls.github.io/slate-rose/).
+
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=skr0ls.slate-rose"><img src="docs/images/vscode.svg" alt="Install Slate Rose from the VS Code Marketplace" width="32%"></a>
   <a href="https://plugins.jetbrains.com/plugin/36300-slate-rose"><img src="docs/images/jetbrains.svg" alt="Install Slate Rose from the JetBrains Marketplace" width="32%"></a>
