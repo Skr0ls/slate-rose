@@ -17,7 +17,9 @@
 * { box-sizing: border-box; }
 body, h1, h2, p { margin: 0; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
 img { display: block; }
 a svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; }
 
@@ -58,44 +60,83 @@ h1 {
   width: fit-content;
   gap: 1.6rem;
   background: var(--ink);
-  color: var(--paper);
+  color: var(--accent);
   padding: 1.1rem 1.45rem;
   border-radius: 6px;
   font-weight: 620;
   letter-spacing: -.025em;
   font-size: 1.1rem;
 }
-.action:hover { color: var(--rose); }
+.action:hover { color: var(--paper); }
 .preview { position: relative; min-width: 0; }
 .tiles { width: 37%; position: absolute; top: -17%; right: -9%; }
-.shot {
-  display: block;
+.frame {
+  container-type: inline-size;
   position: relative;
   background: var(--ink);
   color: #d1d4dc;
   border-radius: 10px;
   box-shadow: 9px 10px 0 #191d2533;
   overflow: hidden;
-  padding-bottom: 3.5%;
-  cursor: zoom-in;
 }
+.frame :focus-visible, dialog :focus-visible { outline: 2px solid white; outline-offset: -4px; }
+.switcher { display: flex; background: #242a34; }
+.switcher button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(.85rem, 3cqw, 1.2rem) 0;
+  gap: .55em;
+  font-weight: 560;
+  font-size: clamp(.8rem, 2.85cqw, 1rem);
+  letter-spacing: -.025em;
+  box-shadow: inset 0 3px transparent;
+}
+.switcher img { width: 1.3em; height: 1.3em; }
+.switcher button:hover { background: #2b323e; }
+.switcher button[aria-pressed=true] {
+  background: var(--ink);
+  box-shadow: inset 0 3px var(--accent);
+  font-weight: 720;
+  color: var(--accent);
+}
+.shot { display: block; cursor: zoom-in; }
+.pane { height: 55cqw; display: grid; place-items: center; grid-template-columns: 100%; }
+.crop { overflow: hidden; width: min(100%, 55cqw * var(--ratio)); aspect-ratio: var(--ratio); }
+.crop img { height: auto; }
 .caption {
   background: #242a34;
-  font: 500 clamp(.8rem, 1vw, 1rem) Menlo, Consolas, monospace;
-  gap: .75em;
-  padding: 1.25em 4%;
-  margin-bottom: 3.5%;
+  font: 500 clamp(.75rem, 2.3cqw, .9rem) Menlo, Consolas, monospace;
+  justify-content: space-between;
+  padding: .9em 4%;
 }
-.caption span { color: #b6bdc9; margin-left: auto; margin-right: .55em; }
-.caption svg { width: 1.35em; height: 1.35em; }
-.code, .shot:hover .expand { color: var(--rose); }
-
-/* Keep the original PNG for zoom. See previews/vscode/northline for the crop. */
-.crop { overflow: hidden; aspect-ratio: 1088/540; }
-.crop img {
-  width: calc(100% * 2880 / 1088);
-  height: auto;
-  transform: translate(calc(-100% * 560 / 2880), calc(-100% * 778 / 1800));
+.caption svg { width: 1.4em; height: 1.4em; }
+.shot:hover .caption { color: white; }
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  border: none;
+  padding: 0;
+  background: var(--ink);
+  color: white;
+  border-radius: 8px;
+  max-width: 96vw;
+  max-height: 96dvh;
+  width: min(96vw, 142dvh);
+}
+dialog::backdrop { background: #0c0f17de; }
+dialog form { display: flex; align-items: center; padding-inline: 1rem .25rem; gap: .25rem; }
+dialog strong { margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+dialog button { padding: .85rem; white-space: nowrap; }
+dialog button:hover { color: var(--rose); }
+.viewport { overflow: auto; max-height: calc(96dvh - 4rem); }
+.viewport img { width: 100%; }
+.viewport.enlarged img { width: auto; max-width: none; }
+@media (max-width: 600px) {
+  dialog form { font-size: .85rem; }
+  dialog button { padding-inline: .5rem; }
+  .pane { height: auto; min-height: 53cqw; }
+  .crop { width: 100%; }
 }
 
 .install { padding-block: clamp(3rem, 5vw, 5rem); }
@@ -124,11 +165,9 @@ footer nav a { font-size: .9rem; }
 }
 
 @media (max-width: 400px) {
-  .caption span { display: none; }
-  .expand { margin-left: auto; }
   nav { gap: 1rem; }
   .bar { flex-wrap: wrap; }
-  .shot { box-shadow: 5px 6px 0 #191d2533; }
+  .frame { box-shadow: 5px 6px 0 #191d2533; }
 }
 
 @media (prefers-reduced-motion: reduce) {

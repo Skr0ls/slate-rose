@@ -10,6 +10,8 @@ export default defineConfig({
           '../docs/images',
           '../packages/jetbrains/META-INF/pluginIcon.svg',
           '../previews/vscode/northline/departure-board.png',
+          '../previews/jetbrains/northline/timetable.png',
+          '../previews/zed/northline/telemetry.png',
         ],
       },
     },
