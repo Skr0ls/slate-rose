@@ -91,13 +91,12 @@ h1 {
   font-weight: 560;
   font-size: clamp(.8rem, 2.85cqw, 1rem);
   letter-spacing: -.025em;
-  box-shadow: inset 0 3px transparent;
 }
 .switcher img { width: 1.3em; height: 1.3em; }
 .switcher button:hover { background: #2b323e; }
 .switcher button[aria-pressed=true] {
   background: var(--ink);
-  box-shadow: inset 0 3px var(--accent);
+  box-shadow: inset 0 -3px var(--accent);
   font-weight: 720;
   color: var(--accent);
 }
@@ -142,8 +141,38 @@ dialog button:hover { color: var(--rose); }
 .install { padding-block: clamp(3rem, 5vw, 5rem); }
 h2 { font-size: clamp(1.75rem, 5vw, 2.75rem); font-weight: 665; letter-spacing: -.045em; }
 .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
-.links img { width: 100%; height: auto; border-radius: 6px; }
-.links a { transition: transform .18s, box-shadow .18s; border-radius: 6px; }
+.links a {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  padding: 6%;
+  gap: 1.65rem;
+  border-radius: 7px;
+  overflow: hidden;
+  transition: transform .18s, box-shadow .18s;
+}
+.pattern {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  clip-path: inset(0 0 43% 55%);
+}
+.editor-icon {
+  width: clamp(2.5rem, 14cqw, 3rem);
+  height: auto;
+  padding: .5rem;
+  background: var(--ink);
+  border-radius: 7px;
+}
+.links span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 690;
+  letter-spacing: -.05em;
+  font-size: clamp(1.65rem, 13cqw, 3rem);
+}
+.links svg { width: .9em; height: .9em; }
 .links a:hover { transform: translateY(-4px); box-shadow: 0 4px var(--ink); }
 footer { border-top: 1px solid #191d2540; }
 footer .brand { font-size: 1.25rem; }
@@ -166,8 +195,18 @@ footer nav a { font-size: .9rem; }
 
 @media (max-width: 400px) {
   nav { gap: 1rem; }
-  .bar { flex-wrap: wrap; }
+  header nav { gap: .75rem; }
+  header nav a { font-size: .82rem; }
+  header nav svg { display: none; }
+  header .brand { font-size: 1.2rem; }
+  header .brand img { width: 26px; height: 26px; }
   .frame { box-shadow: 5px 6px 0 #191d2533; }
+}
+
+@media (max-width: 355px) {
+  header .brand { font-size: 1.08rem; }
+  header nav { gap: .55rem; }
+  header nav a { font-size: .78rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

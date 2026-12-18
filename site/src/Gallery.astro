@@ -81,6 +81,7 @@ import { editors } from './editors';
       full.src = image.src;
       full.alt = image.alt;
       viewport.replaceChildren(full);
+      shot.focus({ preventScroll: true });
       modal.showModal();
     });
   });
@@ -95,6 +96,7 @@ import { editors } from './editors';
     }
   });
   modal.addEventListener('close', () => {
+    if (modal.open) return;
     viewport.classList.remove('enlarged');
     viewport.replaceChildren();
     zoom.textContent = 'Zoom in';

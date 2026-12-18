@@ -3,6 +3,7 @@ import '../style.css';
 import mark from '../rose.svg?url';
 import favicon from '../../../packages/jetbrains/META-INF/pluginIcon.svg?url';
 import Gallery from '../Gallery.astro';
+import Palette from '../Palette.astro';
 import { editors, repo } from '../editors';
 ---
 
@@ -21,6 +22,7 @@ import { editors, repo } from '../editors';
       <div class="wrap bar">
         <a class="brand" href="#top"><img src={mark} alt="" width="38" height="38" />Slate Rose</a>
         <nav aria-label="Main">
+          <a href="#palette">Palette</a>
           <a href="#install">Install</a>
           <a href={repo}>GitHub
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
@@ -47,11 +49,19 @@ import { editors, repo } from '../editors';
         </div>
       </section>
 
+      <Palette />
+
       <section class="wrap install" id="install" aria-labelledby="editors">
         <h2 id="editors">Choose your editor</h2>
         <div class="links">
-          {editors.map(({ artwork, name, href }) => (
-            <a href={href}><img src={artwork} alt={`Install Slate Rose for ${name}`} width="360" height="140" /></a>
+          {editors.map(({ artwork, icon, name, href, accent }) => (
+            <a href={href} aria-label={`Install Slate Rose for ${name}`} style={{ backgroundColor: accent }}>
+              <img class="pattern" src={artwork} width="360" height="140" alt="" />
+              <img class="editor-icon" src={icon} width="32" height="32" alt="" />
+              <span>{name}
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </span>
+            </a>
           ))}
         </div>
       </section>
