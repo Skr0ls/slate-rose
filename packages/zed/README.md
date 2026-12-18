@@ -31,16 +31,30 @@ describes local installation.
 
 ## Scope and verification
 
-The theme sets editor surfaces, text, line numbers, and documented
-[Tree-sitter captures](https://zed.dev/docs/extensions/languages#syntax-highlighting).
-The surrounding workbench and terminal use Zed defaults. The
-[official theme schema](https://zed.dev/schema/themes/v0.2.0.json) validated the
-generated JSON.
+| Area | Slate Rose coverage |
+| --- | --- |
+| Tabs and panels | Editor-colored active tabs, graphite tab bars and panels, and accent focus borders. |
+| Completion and search | Elevated popovers, selection-colored list rows, and accent overlays for passive and active matches. The terminal uses the shared passive search color. |
+| Git and diff | Green additions, blue modifications, and rose removals. Zed derives line diff highlights from the Git status colors in 1.28.1. Word diff overlays use the corresponding palette colors. |
+| Diagnostics | Error rose, amber warnings, accent information, and muted hints. Zed supplies diagnostic backgrounds and borders. |
+| Terminal | Editor background and foreground, all sixteen colors from the [approved ANSI palette](https://github.com/Skr0ls/slate-rose/blob/dev/palette/terminal.json), and the shared local-player cursor and selection. Dim ANSI values and terminal contrast adjustment follow Zed defaults and user settings. |
+| Editor syntax | Documented [Tree-sitter captures](https://zed.dev/docs/extensions/languages#syntax-highlighting) for roles including types, functions, properties, and strings. Capture coverage depends on the language grammar, and a shared `keyword` capture cannot distinguish declarations from flow control. |
 
-The package installed as a development extension in Zed 1.28.1 on macOS.
-In an isolated profile, Slate Rose appeared in the selector and rendered the
-[TypeScript fixture](https://github.com/Skr0ls/slate-rose/blob/dev/fixtures/showcase.ts) with sand types, blue functions,
-rose property access, and green strings. The sampled declaration and control
-words were lilac through the common keyword style. Coverage depends on each
-language grammar. A broader workbench review is tracked in the
-[Zed backlog](https://github.com/Skr0ls/slate-rose/blob/dev/openspec/README.md#4-zed--add-zed-theme).
+The published [v0.2.0 schema](https://zed.dev/schema/themes/v0.2.0.json) validates
+this package. The published schema permits additional style keys. The Zed 1.28.1
+[style definitions](https://github.com/zed-industries/zed/blob/v1.28.1/crates/settings_content/src/theme.rs)
+and [style conversion](https://github.com/zed-industries/zed/blob/v1.28.1/crates/theme_settings/src/schema.rs)
+confirm the active search and word diff keys. Zed provides the default
+styles for additional features such as collaborative participants.
+
+The initial editor package installed as a development extension in Zed 1.28.1
+on macOS. In an isolated profile, Slate Rose appeared in the selector and
+rendered the [TypeScript fixture](https://github.com/Skr0ls/slate-rose/blob/dev/fixtures/showcase.ts)
+with sand types, blue functions, rose property access, and green strings. The
+sampled declaration and control words were lilac through the common keyword
+style.
+
+An isolated Zed 1.33.0 session on macOS showed the updated tabs and panels,
+active and passive search matches, word completion, Git changes, split diffs
+and all sixteen terminal colors. Diff file headers remained nearly black.
+Language server completion and diagnostic popovers still need native review.

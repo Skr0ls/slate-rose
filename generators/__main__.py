@@ -85,7 +85,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         elif args.host == "jetbrains-ui":
             rendered = render_ui(palette)
         elif args.host == "zed":
-            rendered = render_zed(palette)
+            rendered = render_zed(palette, terminal_palette)
         else:
             rendered = jetbrains_scheme
         expected = rendered.encode("utf-8")
