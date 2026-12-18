@@ -2,11 +2,12 @@
 import { colors } from '../../palette/colors.json';
 ---
 
-<section class="wrap palette" id="palette" aria-labelledby="palette-title">
-  <div class="palette-heading">
-    <h2 id="palette-title">Color palette</h2>
-    <p role="status">Select a color to copy its HEX value.</p>
-  </div>
+<details class="wrap palette">
+  <summary>
+    Color palette
+    <span aria-hidden="true"></span>
+  </summary>
+  <p id="palette" role="status">Select a color to copy its HEX value.</p>
   <div class="swatches">
     {Object.entries(colors).map(([name, hex]) => (
       <button type="button" class:list={['swatch', { dark: ['bg', 'surface', 'surface2', 'selection'].includes(name) }]}
@@ -20,10 +21,10 @@ import { colors } from '../../palette/colors.json';
       </button>
     ))}
   </div>
-</section>
+</details>
 
 <script>
-  const status = document.querySelector<HTMLElement>('.palette [role=status]')!;
+  const status = document.getElementById('palette')!;
   const hint = status.textContent;
   let latest = 0;
   let reset: number;
@@ -54,13 +55,25 @@ import { colors } from '../../palette/colors.json';
 </script>
 
 <style>
-  .palette { padding-top: clamp(3rem, 5vw, 5rem); }
-  .palette-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
-  p { color: #424855; font-size: .95rem; }
+  .palette { border-top: 1px solid #191d2540; }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    min-height: 4.5rem;
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -.035em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary span::before { content: '+'; font-size: 1.5rem; font-weight: 500; }
+  [open] summary span::before { content: '−'; }
+  p { color: #424855; font-size: .95rem; scroll-margin-top: 5rem; }
   .swatches {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    margin-top: 2rem;
+    margin-block: 1.5rem 3rem;
     border-radius: 7px;
     overflow: hidden;
   }
@@ -83,5 +96,5 @@ import { colors } from '../../palette/colors.json';
   .copied .check { display: block; }
   @media (max-width: 1000px) { .swatches { grid-template-columns: repeat(4, 1fr); } }
   @media (max-width: 680px) { .swatches { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 520px) { .swatches { grid-template-columns: repeat(2, 1fr); margin-top: 1.5rem; } }
+  @media (max-width: 520px) { .swatches { grid-template-columns: repeat(2, 1fr); } }
 </style>
