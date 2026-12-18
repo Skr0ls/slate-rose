@@ -1,0 +1,95 @@
+---
+import '../style.css';
+import mark from '../rose.svg?url';
+import favicon from '../../../packages/jetbrains/META-INF/pluginIcon.svg?url';
+import board from '../../../previews/vscode/northline/departure-board.png?url';
+import vscode from '../../../docs/images/vscode.svg?url';
+import jetbrains from '../../../docs/images/jetbrains.svg?url';
+import zed from '../../../docs/images/zed.svg?url';
+
+const repo = 'https://github.com/Skr0ls/slate-rose';
+const editors = [
+  { artwork: vscode, label: 'Install VS Code theme from the Marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=skr0ls.slate-rose' },
+  { artwork: jetbrains, label: 'Install JetBrains theme from the Marketplace', href: 'https://plugins.jetbrains.com/plugin/36300-slate-rose' },
+  { artwork: zed, label: 'Open Zed installation instructions', href: repo + '/blob/main/packages/zed/README.md#local-installation' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Slate Rose is a dark theme for VS Code, JetBrains IDEs and Zed. Preview the theme and install it in your editor." />
+    <meta name="theme-color" content="#e28da4" />
+    <title>Slate Rose — Dark theme for VS Code, JetBrains and Zed</title>
+    <link rel="icon" href={favicon} type="image/svg+xml" />
+  </head>
+  <body id="top">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top"><img src={mark} alt="" width="38" height="38" />Slate Rose</a>
+        <nav aria-label="Main">
+          <a href="#install">Install</a>
+          <a href={repo}>GitHub
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="wrap stage">
+          <div class="intro">
+            <h1 id="headline">Soft hues.<br/>Sharp focus.</h1>
+            <p>A dark theme for VS Code, JetBrains IDEs and Zed.</p>
+            <a class="action" href="#install">
+              Install theme
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19M4 13l8 8 8-8"/></svg>
+            </a>
+          </div>
+
+          <div class="preview">
+            <svg class="tiles" aria-hidden="true" viewBox="0 0 300 200" fill="currentColor">
+              <path d="M0 100A100 100 0 0 1 100 0v100Z"/>
+              <path fill="#caa1de" d="M100 0Q200 0 200 100Q100 100 100 0Z"/>
+              <path d="M200 100A100 100 0 0 1 300 0v100Z"/>
+              <path fill="#8cc6f1" d="M200 100h100a100 100 0 0 1-100 100Z"/>
+              <circle cx="150" cy="150" r="50"/>
+            </svg>
+            <a class="shot" href={board} aria-label="Open the full VS Code screenshot of Northline">
+              <div class="caption">
+                <svg class="code" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+                DepartureBoard.tsx
+                <span>VS Code</span>
+                <svg class="expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+              </div>
+              <div class="crop">
+                <img src={board} alt="Northline TSX showing the destination, platform and delay for each departure." width="2880" height="1800" fetchpriority="high" />
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap install" id="install" aria-labelledby="editors">
+        <h2 id="editors">Choose your editor</h2>
+        <div class="links">
+          {editors.map(({ artwork, label, href }) => (
+            <a href={href}><img src={artwork} alt={label} width="360" height="140" /></a>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap bar">
+      <a class="brand" href="#top"><img src={mark} alt="" width="27" height="27" />Slate Rose</a>
+      <nav aria-label="Project">
+        <a href={repo}>GitHub</a>
+        <a href={repo + '/blob/main/LICENSE'}>MIT License</a>
+        <a href={repo + '/issues'}>Feedback</a>
+      </nav>
+    </footer>
+  </body>
+</html>

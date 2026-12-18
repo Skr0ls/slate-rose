@@ -1,0 +1,137 @@
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #191d25;
+  --rose: #e28da4;
+  --paper: #faf6f0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Inter, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+img { display: block; }
+a svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; }
+
+.wrap { width: min(86%, 1280px); margin-inline: auto; }
+header, .hero { background: var(--rose); }
+.bar, nav, nav a, .brand, .action, .caption { display: flex; align-items: center; }
+.bar { justify-content: space-between; padding-block: 1.4rem; }
+header .bar { border-bottom: 1px solid #191d2580; }
+.brand { gap: .35em; font-weight: 710; font-size: 1.75rem; letter-spacing: -.04em; }
+nav { gap: clamp(1.25rem, 3vw, 3rem); }
+nav a { min-height: 44px; gap: .35em; font-weight: 580; letter-spacing: -.025em; }
+nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+.stage {
+  display: grid;
+  grid-template-columns: 46fr 50fr;
+  align-items: center;
+  gap: 4%;
+  padding-block: clamp(6rem, 8.5vw, 8.5rem);
+}
+h1 {
+  font-size: min(6.45vw, 6rem);
+  font-weight: 705;
+  line-height: 1;
+  letter-spacing: -.045em;
+  word-spacing: .02em;
+}
+.intro p {
+  margin-block: 1.6rem 2rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  font-weight: 460;
+  max-width: 19em;
+  letter-spacing: -.025em;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.action {
+  width: fit-content;
+  gap: 1.6rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 1.1rem 1.45rem;
+  border-radius: 6px;
+  font-weight: 620;
+  letter-spacing: -.025em;
+  font-size: 1.1rem;
+}
+.action:hover { color: var(--rose); }
+.preview { position: relative; min-width: 0; }
+.tiles { width: 37%; position: absolute; top: -17%; right: -9%; }
+.shot {
+  display: block;
+  position: relative;
+  background: var(--ink);
+  color: #d1d4dc;
+  border-radius: 10px;
+  box-shadow: 9px 10px 0 #191d2533;
+  overflow: hidden;
+  padding-bottom: 3.5%;
+  cursor: zoom-in;
+}
+.caption {
+  background: #242a34;
+  font: 500 clamp(.8rem, 1vw, 1rem) Menlo, Consolas, monospace;
+  gap: .75em;
+  padding: 1.25em 4%;
+  margin-bottom: 3.5%;
+}
+.caption span { color: #b6bdc9; margin-left: auto; margin-right: .55em; }
+.caption svg { width: 1.35em; height: 1.35em; }
+.code, .shot:hover .expand { color: var(--rose); }
+
+/* Keep the original PNG for zoom. See previews/vscode/northline for the crop. */
+.crop { overflow: hidden; aspect-ratio: 1088/540; }
+.crop img {
+  width: calc(100% * 2880 / 1088);
+  height: auto;
+  transform: translate(calc(-100% * 560 / 2880), calc(-100% * 778 / 1800));
+}
+
+.install { padding-block: clamp(3rem, 5vw, 5rem); }
+h2 { font-size: clamp(1.75rem, 5vw, 2.75rem); font-weight: 665; letter-spacing: -.045em; }
+.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+.links img { width: 100%; height: auto; border-radius: 6px; }
+.links a { transition: transform .18s, box-shadow .18s; border-radius: 6px; }
+.links a:hover { transform: translateY(-4px); box-shadow: 0 4px var(--ink); }
+footer { border-top: 1px solid #191d2540; }
+footer .brand { font-size: 1.25rem; }
+footer nav a { font-size: .9rem; }
+
+@media (max-width: 850px) {
+  .wrap { width: min(88%, 580px); }
+  .bar { padding-block: 1rem; }
+  header .brand { font-size: 1.35rem; }
+  header .brand img { width: 30px; height: 30px; }
+  nav a { font-size: .9rem; }
+  .stage { grid-template-columns: 1fr; gap: 5rem; padding-block: 3.5rem; }
+  h1 { font-size: min(13.8vw, 5.6rem); }
+  .intro p { margin-block: 1.2rem 1.55rem; }
+  .action { font-size: 1rem; padding: 1rem 1.25rem; }
+  .tiles { right: -5%; top: -14%; }
+  .links { grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
+  footer.bar { flex-direction: column; gap: .5rem; }
+}
+
+@media (max-width: 400px) {
+  .caption span { display: none; }
+  .expand { margin-left: auto; }
+  nav { gap: 1rem; }
+  .bar { flex-wrap: wrap; }
+  .shot { box-shadow: 5px 6px 0 #191d2533; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a { transition: none; }
+  .links a:hover { transform: none; box-shadow: none; }
+}
