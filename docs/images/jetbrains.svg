@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="140" viewBox="0 0 360 140" fill="#191D25">
+  <title>Install Slate Rose for JetBrains IDEs</title>
+  <rect width="360" height="140" fill="#CAA1DE"/>
+  <path d="M27 49L51 25M27 25H51V49" fill="none" stroke="#191D25" stroke-width="5"/>
+  <path d="M208 0H246A38 38 0 0 1 208 38Z M284 38A38 38 0 0 1 322 0V38Z
+           M322 0H360A38 38 0 0 1 322 38Z M246 76A38 38 0 0 1 284 38V76Z
+           M284 38Q322 38 322 76Q284 76 284 38Z M322 76A38 38 0 0 1 360 38V76Z"/>
+  <circle cx="265" cy="19" r="19"/>
+  <text x="23" y="116" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+        font-size="44" font-weight="700" letter-spacing="-2">JetBrains</text>
+</svg>
