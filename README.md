@@ -29,7 +29,7 @@ For manual installation, download the package for your editor from
   [install it as a development extension](packages/zed/README.md#local-installation).
 
 For development builds, sign in to GitHub and download
-`slate-rose-release-assets` from a successful
+`slate-rose-release-assets` from a successful theme build in the
 [Quality workflow run](https://github.com/Skr0ls/slate-rose/actions/workflows/quality.yml).
 
 ## Development

@@ -4,13 +4,72 @@ on:
   pull_request:
     branches: [dev, main]
   push:
-    branches: [dev, main]
+    branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: quality-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      themes: ${{ steps.scope.outputs.themes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check the PR diff and select builds
+        id: scope
+        shell: bash
+        run: |
+          # A main push must always produce the release bundle for its exact commit.
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            echo 'themes=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # The first parent of the PR merge commit is the base branch.
+          git diff --check HEAD^1 HEAD
+          git diff --name-only --no-renames -z HEAD^1 HEAD > "$RUNNER_TEMP/changed"
+          themes=false
+          site=false
+          shared=false
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              site/*) site=true ;;
+              docs/images/*|previews/*/northline/*.png) shared=true ;;
+              palette/colors.json|packages/jetbrains/META-INF/pluginIcon.svg|.github/workflows/quality.yml)
+                themes=true
+                shared=true ;;
+              docs/*|previews/*|fixtures/*|openspec/*|.github/*.md|README.md|AGENTS.md|CONTRIBUTING.md) ;;
+              *) themes=true ;;
+            esac
+          done < "$RUNNER_TEMP/changed"
+          if [[ "$shared" == true && -f site/package.json ]]; then site=true; fi
+          echo "themes=$themes" >> "$GITHUB_OUTPUT"
+          echo "site=$site" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.scope.outputs.site == 'true'
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Build the static site
+        if: steps.scope.outputs.site == 'true'
+        working-directory: site
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: npm ci && npm run build
+
   quality:
+    needs: changes
+    if: needs.changes.outputs.themes == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
