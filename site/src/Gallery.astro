@@ -1,0 +1,104 @@
+---
+import { editors } from './editors';
+---
+
+<div class="preview">
+  <svg class="tiles" aria-hidden="true" viewBox="0 0 300 200" fill="currentColor">
+    <path d="M0 100A100 100 0 0 1 100 0v100Z"/>
+    <path fill="#caa1de" d="M100 0Q200 0 200 100Q100 100 100 0Z"/>
+    <path d="M200 100A100 100 0 0 1 300 0v100Z"/>
+    <path fill="#8cc6f1" d="M200 100h100a100 100 0 0 1-100 100Z"/>
+    <circle cx="150" cy="150" r="50"/>
+  </svg>
+
+  <div class="frame">
+    <div class="switcher" role="group" aria-label="Preview editor" hidden>
+      {editors.map(({ name, icon, accent }, index) => (
+        <button type="button" aria-pressed={index === 0} style={{ '--accent': accent }}>
+          <img src={icon} width="21" height="21" alt="" />{name}
+        </button>
+      ))}
+    </div>
+    {editors.map(({ name, file, image, crop, alt }, index) => (
+      <a class="shot" href={image.src} hidden={index !== 0} aria-haspopup="dialog"
+         data-center-x={crop.x + crop.width / 2} data-center-y={crop.y + crop.height / 2}
+         aria-label={`Enlarge ${name} screenshot. ${alt}`}>
+        <div class="pane">
+          <div class="crop" style={{ '--ratio': crop.width / crop.height }}>
+            <img src={image.src} alt={alt} width={image.width} height={image.height}
+              fetchpriority={index === 0 ? 'high' : 'low'}
+              style={{
+                width: `${100 * image.width / crop.width}%`,
+                transform: `translate(${-100 * crop.x / image.width}%, ${-100 * crop.y / image.height}%)`,
+              }} />
+          </div>
+        </div>
+        <div class="caption">
+          {file}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        </div>
+      </a>
+    ))}
+  </div>
+</div>
+
+<dialog id="screenshot" aria-labelledby="image-title">
+  <form method="dialog">
+    <strong id="image-title"></strong>
+    <button type="button" class="zoom">Zoom in</button>
+    <button autofocus>Close <span aria-hidden="true">×</span></button>
+  </form>
+  <div class="viewport" tabindex="0" aria-label="Editor screenshot"></div>
+</dialog>
+
+<script>
+  const switcher = document.querySelector<HTMLElement>('.switcher')!;
+  const buttons = switcher.querySelectorAll('button');
+  const shots = document.querySelectorAll<HTMLAnchorElement>('.shot');
+  const actions = document.querySelectorAll<HTMLAnchorElement>('.intro .action');
+  const modal = document.querySelector<HTMLDialogElement>('#screenshot')!;
+  const viewport = modal.querySelector<HTMLElement>('.viewport')!;
+  const zoom = modal.querySelector<HTMLButtonElement>('.zoom')!;
+
+  let activeShot = shots[0];
+  switcher.hidden = false;
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      buttons.forEach((tab, i) => {
+        tab.setAttribute('aria-pressed', String(i === index));
+        shots[i].hidden = actions[i].hidden = i !== index;
+      });
+    });
+
+    const shot = shots[index];
+    shot.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      activeShot = shot;
+      modal.querySelector('strong')!.textContent = button.textContent.trim() + ' · ' + shot.textContent.trim();
+      const image = shot.querySelector('img')!;
+      const full = new Image();
+      full.src = image.src;
+      full.alt = image.alt;
+      viewport.replaceChildren(full);
+      shot.focus({ preventScroll: true });
+      modal.showModal();
+    });
+  });
+
+  zoom.addEventListener('click', () => {
+    const enlarged = viewport.classList.toggle('enlarged');
+    zoom.textContent = enlarged ? 'Fit image' : 'Zoom in';
+    if (enlarged) {
+      viewport.scrollLeft = Number(activeShot.dataset.centerX) - viewport.clientWidth / 2;
+      viewport.scrollTop = Number(activeShot.dataset.centerY) - viewport.clientHeight / 2;
+      viewport.focus();
+    }
+  });
+  modal.addEventListener('close', () => {
+    if (modal.open) return;
+    viewport.classList.remove('enlarged');
+    viewport.replaceChildren();
+    zoom.textContent = 'Zoom in';
+  });
+</script>

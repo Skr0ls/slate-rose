@@ -1,0 +1,100 @@
+---
+import { colors } from '../../palette/colors.json';
+---
+
+<details class="wrap palette">
+  <summary>
+    Color palette
+    <span aria-hidden="true"></span>
+  </summary>
+  <p id="palette" role="status">Select a color to copy its HEX value.</p>
+  <div class="swatches">
+    {Object.entries(colors).map(([name, hex]) => (
+      <button type="button" class:list={['swatch', { dark: ['bg', 'surface', 'surface2', 'selection'].includes(name) }]}
+        style={{ backgroundColor: hex }} aria-label={`Copy ${name} ${hex}`}>
+        <span>{name}</span>
+        <code>{hex}</code>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <g><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></g>
+          <path class="check" d="m4 12 5 5L20 6"/>
+        </svg>
+      </button>
+    ))}
+  </div>
+</details>
+
+<script>
+  const status = document.getElementById('palette')!;
+  const hint = status.textContent;
+  let latest = 0;
+  let reset: number;
+
+  document.querySelectorAll<HTMLButtonElement>('.swatch').forEach(button => {
+    button.addEventListener('click', async () => {
+      const request = ++latest;
+      const code = button.querySelector('code')!;
+      clearTimeout(reset);
+      document.querySelector('.swatch.copied')?.classList.remove('copied');
+      status.textContent = hint;
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        if (request !== latest) return;
+        button.classList.add('copied');
+        status.textContent = `Copied ${code.textContent}`;
+      } catch {
+        if (request !== latest) return;
+        window.getSelection()?.selectAllChildren(code);
+        status.textContent = `Copy ${code.textContent} manually.`;
+      }
+      reset = window.setTimeout(() => {
+        button.classList.remove('copied');
+        status.textContent = hint;
+      }, 2400);
+    });
+  });
+</script>
+
+<style>
+  .palette { border-top: 1px solid #191d2540; }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    min-height: 4.5rem;
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -.035em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary span::before { content: '+'; font-size: 1.5rem; font-weight: 500; }
+  [open] summary span::before { content: '−'; }
+  p { color: #424855; font-size: .95rem; scroll-margin-top: 5rem; }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-block: 1.5rem 3rem;
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  .swatch {
+    display: grid;
+    text-align: left;
+    position: relative;
+    padding: clamp(1rem, 1.55vw, 1.5rem);
+    gap: .4rem;
+    box-shadow: inset 0 0 0 .5px #191d252b;
+    font-weight: 630;
+    letter-spacing: -.025em;
+  }
+  .dark { color: #fff; }
+  code { font: 500 .85rem Menlo, Consolas, monospace; user-select: all; -webkit-user-select: all; }
+  svg { position: absolute; right: .85rem; bottom: 1.2rem; width: 1.2rem; opacity: 0; }
+  .swatch:is(:focus-visible, :hover, .copied) svg { opacity: 1; }
+  .swatch:focus-visible { outline: 3px solid currentColor; outline-offset: -5px; }
+  .check, .copied g { display: none; }
+  .copied .check { display: block; }
+  @media (max-width: 1000px) { .swatches { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 680px) { .swatches { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 520px) { .swatches { grid-template-columns: repeat(2, 1fr); } }
+</style>
