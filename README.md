@@ -5,6 +5,8 @@ sand for types, blue for functions, rose for fields, lilac for declarations,
 coral for flow control, and green for strings. Exact roles depend on the
 editor and language provider.
 
+[Preview Slate Rose on the website](https://skr0ls.github.io/slate-rose/).
+
 ## Installation
 
 Download the three installable packages from
