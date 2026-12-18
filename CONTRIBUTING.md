@@ -49,6 +49,12 @@ only in a separate, documented cleanup, without rewriting Git history.
 
 ## Local checks
 
+Quality checks the diff on pull requests into `dev` and `main`. Site changes
+build Astro with `npm ci` and `npm run build` in `site/`. The shared palette
+and JetBrains icon also trigger the theme checks. Documentation-only changes
+skip packaging. Pushes to `dev` do not repeat the PR run. Every push to
+`main` builds the release bundle for that commit.
+
 Use Python 3.11 or newer for development; Python source must remain compatible
 with 3.11. CI runs the checks with Python 3.11 and 3.14. Create a virtual environment,
 install the pinned tools and hooks, and run the same checks as CI:
