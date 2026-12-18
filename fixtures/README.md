@@ -1,5 +1,8 @@
 # Fixture review
 
+The [Northline examples](northline/README.md) show one fictional train journey
+in VS Code, IntelliJ IDEA, and Zed.
+
 The [JetBrains setup](jetbrains/README.md) reuses the C# example in a minimal
 project and adds `LabelRenderer.java`; its [native review](../previews/jetbrains/editor/README.md)
 records the initial Rider and IntelliJ observations.
